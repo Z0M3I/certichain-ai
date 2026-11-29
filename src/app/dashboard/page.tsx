@@ -20,7 +20,7 @@ import { StatusToggleButton } from "@/components/status-toggle-button";
 import { LogoutButton } from "@/components/logout-button";
 import { StatusBadge, NetworkBadge } from "@/components/badges";
 import { ButtonLink } from "@/components/ui";
-import { requireIssuerPage } from "@/lib/page-auth";
+import { requireConsolePage } from "@/lib/page-auth";
 import { getRepository, getStorageBackend } from "@/lib/repository";
 import { getSolanaHealth } from "@/lib/solana/health";
 import { isAiConfigured } from "@/lib/env";
@@ -31,7 +31,8 @@ export const metadata: Metadata = { title: "Panel de institución" };
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const mode = await requireIssuerPage();
+  const mode = await requireConsolePage();
+  const canWrite = mode !== "reviewer";
 
   let stats: CertificateStats | null = null;
   let certificates: CertificateRecord[] = [];
@@ -66,9 +67,14 @@ export default async function DashboardPage() {
             <div>
               <div className="flex items-center gap-2">
                 <p className="eyebrow text-emerald-700">Consola del emisor</p>
-                {mode === "demo" && (
+                {mode === "local-demo" && (
                   <span className="rounded-full bg-amber-500/12 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-amber-800 ring-1 ring-inset ring-amber-600/20">
                     demo
+                  </span>
+                )}
+                {mode === "reviewer" && (
+                  <span className="rounded-full bg-violet-500/12 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-violet-700 ring-1 ring-inset ring-violet-600/20">
+                    jurado · solo lectura
                   </span>
                 )}
               </div>
@@ -80,15 +86,28 @@ export default async function DashboardPage() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <ButtonLink href="/register" size="sm">
-                <Plus className="size-4" /> Emitir certificado
-              </ButtonLink>
-              {mode === "issuer" && <LogoutButton />}
+              {canWrite ? (
+                <ButtonLink href="/register" size="sm">
+                  <Plus className="size-4" /> Emitir certificado
+                </ButtonLink>
+              ) : (
+                <span className="inline-flex items-center rounded-full border border-violet-600/20 bg-violet-500/10 px-3 py-2 text-xs font-semibold text-violet-700">
+                  Modo jurado · solo lectura
+                </span>
+              )}
+              {mode !== "local-demo" && <LogoutButton />}
             </div>
           </div>
         </div>
 
         <div className="container-page py-8">
+          {mode === "reviewer" && (
+            <div className="mb-6 flex items-start gap-2 rounded-xl border border-violet-600/20 bg-violet-500/8 px-4 py-3 text-sm text-violet-800">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0" />
+              Estás en el panel de revisión: puedes consultar certificados y métricas, pero la
+              emisión y la revocación están deshabilitadas.
+            </div>
+          )}
           {dataError && (
             <div className="mb-6 flex items-start gap-2 rounded-xl border border-rose-600/20 bg-rose-500/8 px-4 py-3 text-sm text-rose-700">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" />
@@ -163,11 +182,15 @@ export default async function DashboardPage() {
                   </span>
                   <p className="mt-4 text-sm font-semibold text-ink">Aún no hay certificados</p>
                   <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-ink-soft">
-                    Emite la primera credencial para ver aquí su estado, hash y prueba on-chain.
+                    {canWrite
+                      ? "Emite la primera credencial para ver aquí su estado, hash y prueba on-chain."
+                      : "Aún no hay credenciales emitidas para revisar."}
                   </p>
-                  <ButtonLink href="/register" size="sm" className="mt-5">
-                    <Plus className="size-4" /> Emitir el primero
-                  </ButtonLink>
+                  {canWrite && (
+                    <ButtonLink href="/register" size="sm" className="mt-5">
+                      <Plus className="size-4" /> Emitir el primero
+                    </ButtonLink>
+                  )}
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -211,10 +234,12 @@ export default async function DashboardPage() {
                               >
                                 Ver <ArrowUpRight className="size-3" />
                               </Link>
-                              <StatusToggleButton
-                                certificateId={certificate.certificateId}
-                                status={certificate.status}
-                              />
+                              {canWrite && (
+                                <StatusToggleButton
+                                  certificateId={certificate.certificateId}
+                                  status={certificate.status}
+                                />
+                              )}
                             </div>
                           </td>
                         </tr>

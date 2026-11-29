@@ -36,13 +36,13 @@ export default async function RegisterPage() {
             </div>
             <div className="flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft">
               <Building2 className="size-3.5 text-emerald-700" />
-              {mode === "demo" ? "Entorno de demostración" : "Sesión de emisor activa"}
+              {mode === "local-demo" ? "Entorno de demostración" : "Sesión de emisor activa"}
             </div>
           </div>
         </div>
 
         <div className="container-page py-8 lg:py-10">
-          <RegisterForm demo={mode === "demo"} today={today} />
+          <RegisterForm demo={mode === "local-demo"} today={today} />
         </div>
       </main>
       <SiteFooter />
