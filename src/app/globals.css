@@ -132,7 +132,20 @@ body {
   mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
 
+.certificate-paper {
+  background-color: #fbfaf5;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(8, 17, 31, 0.055) 1px, transparent 0),
+    radial-gradient(ellipse at top left, rgba(185, 139, 62, 0.07), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(16, 185, 129, 0.06), transparent 55%);
+  background-size: 18px 18px, 100% 100%, 100% 100%;
+}
 
+.certificate-watermark {
+  font-family: var(--font-display);
+  transform: rotate(-24deg);
+  letter-spacing: 0.18em;
+}
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0.55;
