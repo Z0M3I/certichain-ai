@@ -5,12 +5,27 @@
 CertiChain AI convierte un certificado académico en una huella SHA-256, ancla esa huella en Solana Devnet mediante una transacción Memo firmada por la institución y publica una página de verificación con QR. Cualquier empleador puede comprobar la autenticidad sin crear una cuenta y sin confiar en una captura de pantalla.
 
 [![CI](https://github.com/Z0M3I/certichain-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Z0M3I/certichain-ai/actions/workflows/ci.yml)
+[![Live](https://img.shields.io/badge/live-certichain--ai--three.vercel.app-2ea44f?logo=vercel)](https://certichain-ai-three.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
 [![Solana](https://img.shields.io/badge/Solana-Devnet-9945FF)](https://solana.com)
 [![Tests](https://img.shields.io/badge/tests-63%20passing-brightgreen)](#pruebas)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> **Estado del despliegue:** pendiente de conectar la cuenta de Vercel. La URL pública se documentará en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) una vez verificada. No se declara un despliegue hasta que `/api/health` responda en la URL pública.
+> **Despliegue verificado:** <https://certichain-ai-three.vercel.app>  
+> Supabase (São Paulo) · Solana Devnet · `/api/health` → `ok`  
+> Certificado de demostración verificado on-chain: [CC-2026-KZ9M5LM7](https://certichain-ai-three.vercel.app/verify/CC-2026-KZ9M5LM7)  
+> El agente opera en modo offline hasta configurar `OPENAI_API_KEY`. Detalles en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Demo en vivo
+
+| Recurso | Enlace |
+| --- | --- |
+| Aplicación | <https://certichain-ai-three.vercel.app> |
+| Verificador | <https://certichain-ai-three.vercel.app/verify> |
+| Certificado de demostración | <https://certichain-ai-three.vercel.app/verify/CC-2026-KZ9M5LM7> |
+| Transacción en Solana | <https://explorer.solana.com/tx/2ohqMC4N67CqCtdDJsD7zEqFpmHed7N1NwMHuYYnrvLpbE4ZSh8L3ZFEw7p5uGrKxFaG15u2CS1EYb47oYMAnMZZ?cluster=devnet> |
+| Agente IA | <https://certichain-ai-three.vercel.app/agent> |
+| Estado del sistema | <https://certichain-ai-three.vercel.app/api/health> |
 
 ---
 
@@ -225,13 +240,15 @@ Cobertura actual de la suite:
 
 ## Despliegue
 
-Guía paso a paso en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Resumen:
+**Estado: desplegado y verificado** en <https://certichain-ai-three.vercel.app>.
+
+Guía paso a paso en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). El procedimiento aplicado fue:
 
 1. Conectar el repositorio a Vercel con producción en `main`.
-2. Configurar las variables de entorno de producción y preview.
-3. Ejecutar la migración de Supabase.
-4. Desplegar y verificar con `npm run verify:deploy -- https://<url>`.
-5. Comprobar `/api/health` y una emisión/verificación reales.
+2. Configurar las variables de entorno de producción y preview (Supabase, Solana, sesión).
+3. Ejecutar la migración `0001_init.sql` en Supabase (`sa-east-1`).
+4. Desplegar y verificar con `npm run verify:deploy -- https://certichain-ai-three.vercel.app`.
+5. Emitir y verificar un certificado real en Solana Devnet (`CC-2026-KZ9M5LM7`).
 
 ## Flujo de trabajo en GitHub
 
