@@ -1,0 +1,48 @@
+{
+  "name": "certichain-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-powered academic credential verification on Solana",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "solana:keygen": "tsx scripts/solana-keygen.ts",
+    "solana:airdrop": "tsx scripts/solana-airdrop.ts",
+    "verify:deploy": "tsx scripts/verify-deployment.ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "1.98.4",
+    "@supabase/supabase-js": "2.119.2",
+    "clsx": "2.1.1",
+    "lucide-react": "0.553.0",
+    "next": "16.4.6",
+    "openai": "7.65.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.4.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.10.1",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
