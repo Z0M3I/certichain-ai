@@ -198,12 +198,38 @@ npm run verify:deploy -- https://<tu-dominio>
 | Elemento | Valor |
 | --- | --- |
 | Repositorio | <https://github.com/Z0M3I/certichain-ai> |
-| Producción | _pendiente de verificar_ |
-| Preview | _se genera por rama/PR_ |
+| Producción | <https://certichain-ai-three.vercel.app> (verificada) |
+| Preview | Generada por rama/PR, sin protección de autenticación |
+| Proyecto Vercel | `remycopatiti-6757s-projects/certichain-ai` |
+| Región de funciones | `gru1` (São Paulo) |
 | Rama de producción | `main` |
 | Rama de integración | `develop` |
-| Supabase | _pendiente de configurar_ |
-| Red Solana | Devnet |
-| Última verificación | _pendiente_ |
+| Supabase | proyecto `snkudmktdysahabjouej` · `sa-east-1` |
+| Migración aplicada | `0001_init.sql` |
+| Wallet emisora (pública) | `AeZ139er6fc95UGVPZGzGF7foZY7CxZKsnP5kyszNFnU` |
+| Red Solana | Devnet · 5 SOL de prueba |
+| Certificado demo | `CC-2026-KZ9M5LM7` |
+| Transacción demo | <https://explorer.solana.com/tx/2ohqMC4N67CqCtdDJsD7zEqFpmHed7N1NwMHuYYnrvLpbE4ZSh8L3ZFEw7p5uGrKxFaG15u2CS1EYb47oYMAnMZZ?cluster=devnet> |
+| Agente IA | Modo offline hasta configurar `OPENAI_API_KEY` |
+| Última verificación | 2026-11-29 · 7/7 comprobaciones OK |
 
 Este registro se actualiza únicamente con URLs comprobadas. No se anota una URL como activa sin que el script de verificación pase.
+
+### Evidencia de la verificación
+
+```text
+✓ Landing              200
+✓ Verificador          200
+✓ Agente IA            200
+✓ Panel (auth)         307
+✓ Emisión (auth)       307
+✓ Health API           200
+✓ Stats API            200
+```
+
+- `/api/health`: `database.backend = supabase`, `database.ok = true`, `solana.reachable = true`.
+- Emisión real: `CC-2026-KZ9M5LM7` anclada en el slot `527467796`, `simulated: false`.
+- Lectura on-chain: la transacción existe, no tiene error y el memo coincide con
+  `certichain:v1:CC-2026-KZ9M5LM7:a27f51dedff68a73eb9e8e0069ee871d6c4d74f3918ac0ebde2931a20f5a1dfb`.
+- Supabase: la fila persiste con `status = active` y `solana_network = devnet`.
+- El registro de prueba previo y la emisión simulada se eliminaron para dejar solo evidencia real.
