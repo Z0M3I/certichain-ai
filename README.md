@@ -30,10 +30,31 @@ CertiChain AI convierte un certificado académico en una huella SHA-256, ancla e
 | Video de demostración | [certichain-ai-demo.mp4](https://github.com/Z0M3I/certichain-ai/releases/download/v0.1.0/certichain-ai-demo.mp4) |
 | Release v0.1.0 | <https://github.com/Z0M3I/certichain-ai/releases/tag/v0.1.0> |
 
+### Capturas
+
+| Landing | Verificación pública |
+| --- | --- |
+| ![Landing de CertiChain AI](docs/screenshots/01-landing.png) | ![Credencial verificada on-chain](docs/screenshots/02-public-verification.png) |
+
+| Agente IA | Panel del emisor |
+| --- | --- |
+| ![Agente verificando un certificado real](docs/screenshots/03-ai-agent.png) | ![Panel con métricas y estado de infraestructura](docs/screenshots/04-issuer-dashboard.png) |
+
+## Dev3pack Global Hackathon 2026
+
+Proyecto construido y desplegado durante el hackathon **27–29 de noviembre de 2026**. El commit inicial del repositorio es del **28 de noviembre de 2026**; todas las funcionalidades se implementaron, probaron y desplegaron durante el evento. No hay código preexistente de otro proyecto. Se usaron herramientas de IA para acelerar la implementación; el código fue revisado, probado y es explicable.
+
+- Open source bajo licencia MIT.
+- Participación individual (1 persona; el máximo permitido es 4).
+- Solana Devnet real, no una maqueta: [transacción verificable](https://explorer.solana.com/tx/2ohqMC4N67CqCtdDJsD7zEqFpmHed7N1NwMHuYYnrvLpbE4ZSh8L3ZFEw7p5uGrKxFaG15u2CS1EYb47oYMAnMZZ?cluster=devnet).
+- Paquete de envío y mapeo de criterios: [docs/HACKATHON_SUBMISSION.md](docs/HACKATHON_SUBMISSION.md).
+
 ---
 
 ## Índice
 
+- [Demo en vivo](#demo-en-vivo)
+- [Dev3pack Global Hackathon 2026](#dev3pack-global-hackathon-2026)
 - [Qué resuelve](#qué-resuelve)
 - [Funcionalidades](#funcionalidades)
 - [Arquitectura](#arquitectura)
@@ -59,6 +80,14 @@ La verificación de títulos depende hoy de correos, llamadas y PDFs que cualqui
 2. **La prueba** — el hash y el ID se escriben en Solana. La cadena actúa como registro público, fechado e inmutable.
 
 El resultado es una verificación de segundos, independiente de la disponibilidad del portal de la universidad, y auditable por terceros.
+
+### Impacto y modelo
+
+- **Problema:** el fraude de credenciales académicas escala con PDFs editables y procesos manuales de verificación.
+- **Usuarios:** universidades que emiten, empleadores que verifican y egresados que comparten su credencial.
+- **Diferenciación:** verificación pública sin cuenta, prueba on-chain independiente del emisor y minimización de datos (el documento nunca se almacena).
+- **Modelo:** SaaS por institución para emisión y panel; verificación pública gratuita; API para portales de empleo y sistemas académicos.
+- **Siguiente paso:** piloto con universidades de LatAm y un programa Anchor con PDA por certificado para revocación on-chain.
 
 ## Funcionalidades
 
