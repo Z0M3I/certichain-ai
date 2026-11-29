@@ -100,7 +100,7 @@ Implementado en `src/lib/rate-limit.ts` con ventanas fijas en memoria:
 - `X-DNS-Prefetch-Control: on`
 - `poweredByHeader: false`
 
-Vercel sirve HTTPS con HSTS a nivel de plataforma. No se ha definido una CSP estricta todavía; es una mejora pendiente porque Next.js requiere nonces para scripts inline.
+Vercel sirve HTTPS con HSTS a nivel de plataforma. La protección SSO de Vercel está desactivada para que la verificación pública y los previews sean accesibles sin autenticación; las rutas de emisión siguen protegidas por la sesión HMAC de la aplicación. No se ha definido una CSP estricta todavía; es una mejora pendiente porque Next.js requiere nonces para scripts inline.
 
 ## 9. Validación de entrada
 

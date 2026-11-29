@@ -1,6 +1,6 @@
 # API — CertiChain AI
 
-Base local: `http://localhost:3000`. Producción: se documenta en [DEPLOYMENT.md](./DEPLOYMENT.md).
+Base local: `http://localhost:3000`. Producción verificada: `https://certichain-ai-three.vercel.app` (ver [DEPLOYMENT.md](./DEPLOYMENT.md)).
 
 Todas las respuestas son JSON y llevan `Cache-Control: no-store`. Los errores tienen la forma:
 
