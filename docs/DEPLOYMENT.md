@@ -53,6 +53,7 @@ npx tsx -e "import {Connection,PublicKey,LAMPORTS_PER_SOL} from '@solana/web3.js
 | --- | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | URL final de producción, sin `/` | Production |
 | `ADMIN_PASSWORD` | Contraseña larga y única | Production, Preview |
+| `DEMO_PASSWORD` | Credencial pública de jurado, solo lectura | Production, Preview |
 | `AUTH_SECRET` | `openssl rand -base64 48` | Production, Preview |
 | `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto | Production, Preview |
 | `SUPABASE_SERVICE_ROLE_KEY` | service role (secreta) | Production, Preview |

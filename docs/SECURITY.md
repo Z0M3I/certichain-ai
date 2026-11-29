@@ -50,6 +50,7 @@ Fuera de alcance del MVP: ataques a la RPC pública de Solana, compromiso del pr
 - La sesión es un token `payload.signature`, firmado con HMAC-SHA256; el payload incluye `sub`, `iat`, `exp`.
 - Comparación de contraseña y firma con `timingSafeEqual` / comparación de longitud constante.
 - Si en producción falta `ADMIN_PASSWORD`, la emisión se bloquea (no se abre el panel). Si falta `AUTH_SECRET`, el login devuelve `503 AUTH_MISCONFIGURED`.
+- `DEMO_PASSWORD` crea un rol **reviewer** de solo lectura: puede abrir `/dashboard` y consultar certificados/métricas, pero todas las rutas de escritura (`POST`/`PATCH`) exigen rol `issuer`. Es una credencial pública por diseño para jueces; no otorga emisión ni revocación.
 - En desarrollo sin contraseña se habilita el modo demo, visible en la UI, y **nunca** en producción.
 - Protección de páginas en servidor (`requireIssuerPage`) y de APIs (`isIssuerAuthorized`); no depende de ocultar botones.
 

@@ -16,7 +16,7 @@ Todas las respuestas son JSON y llevan `Cache-Control: no-store`. Los errores ti
 
 ## Autenticación del emisor
 
-Las rutas de emisión usan una cookie de sesión `certichain_session` (HMAC-SHA256, httpOnly, SameSite=Lax, 8 h). Se obtiene con:
+Las rutas de emisión usan una cookie de sesión `certichain_session` (HMAC-SHA256, httpOnly, SameSite=Lax, 8 h). Hay dos roles: `issuer` (lectura y escritura) y `reviewer` (solo lectura del panel). Se obtiene con:
 
 ```bash
 curl -i -c cookies.txt http://localhost:3000/api/auth/login \

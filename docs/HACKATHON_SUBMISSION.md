@@ -39,6 +39,15 @@ MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr
 
 > CertiChain no despliega un programa propio: compone y verifica transacciones del **SPL Memo program** canónico. La prueba es la transacción firmada por la wallet emisora. Si el formulario exige un programa propio, indícalo en la descripción; no inventes una dirección.
 
+**Acceso para jurados (solo lectura):**
+
+```text
+URL: https://certichain-ai-three.vercel.app/login
+Contraseña: CertiChain-Jury-2026
+```
+
+> Este rol puede ver el panel, las métricas y los certificados, pero **no puede emitir ni revocar**. La emisión usa la contraseña privada del emisor.
+
 **Proof transaction (Devnet):**
 
 ```text

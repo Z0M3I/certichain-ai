@@ -3,6 +3,7 @@ import {
   createSessionToken,
   getAuthState,
   sessionCookieOptions,
+  type SessionRole,
 } from "@/lib/auth";
 import { getEnv } from "@/lib/env";
 import { safeEqual } from "@/lib/crypto";
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
 
   const state = getAuthState();
   if (state === "disabled") {
-    return json({ ok: true, mode: "demo" });
+    return json({ ok: true, mode: "local-demo" });
   }
   if (state === "misconfigured") {
     return apiError(
@@ -41,14 +42,21 @@ export async function POST(request: Request) {
     return apiError("Credenciales inválidas", 401, "INVALID_CREDENTIALS");
   }
 
-  const configured = getEnv().ADMIN_PASSWORD!;
-  if (!safeEqual(parsed.data.password, configured)) {
+  const env = getEnv();
+  let role: SessionRole | null = null;
+  if (env.ADMIN_PASSWORD && safeEqual(parsed.data.password, env.ADMIN_PASSWORD)) {
+    role = "issuer";
+  } else if (env.DEMO_PASSWORD && safeEqual(parsed.data.password, env.DEMO_PASSWORD)) {
+    role = "reviewer";
+  }
+
+  if (!role) {
     return apiError("Contraseña incorrecta", 401, "INVALID_CREDENTIALS");
   }
 
-  const token = createSessionToken();
+  const token = createSessionToken(role);
   const options = sessionCookieOptions();
-  const response = json({ ok: true, mode: "issuer" });
+  const response = json({ ok: true, mode: role });
   response.cookies.set(options.name, token, {
     httpOnly: options.httpOnly,
     secure: options.secure,
