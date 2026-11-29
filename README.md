@@ -27,6 +27,8 @@ CertiChain AI convierte un certificado académico en una huella SHA-256, ancla e
 | Transacción en Solana | <https://explorer.solana.com/tx/2ohqMC4N67CqCtdDJsD7zEqFpmHed7N1NwMHuYYnrvLpbE4ZSh8L3ZFEw7p5uGrKxFaG15u2CS1EYb47oYMAnMZZ?cluster=devnet> |
 | Agente IA | <https://certichain-ai-three.vercel.app/agent> |
 | Estado del sistema | <https://certichain-ai-three.vercel.app/api/health> |
+| Video de demostración | [certichain-ai-demo.mp4](https://github.com/Z0M3I/certichain-ai/releases/download/v0.1.0/certichain-ai-demo.mp4) |
+| Release v0.1.0 | <https://github.com/Z0M3I/certichain-ai/releases/tag/v0.1.0> |
 
 ---
 
