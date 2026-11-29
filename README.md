@@ -9,6 +9,7 @@ CertiChain AI convierte un certificado académico en una huella SHA-256, ancla e
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
 [![Solana](https://img.shields.io/badge/Solana-Devnet-9945FF)](https://solana.com)
 [![Tests](https://img.shields.io/badge/tests-63%20passing-brightgreen)](#pruebas)
+[![Release](https://img.shields.io/badge/release-v0.1.0-blue)](https://github.com/Z0M3I/certichain-ai/releases/tag/v0.1.0)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 > **Despliegue verificado:** <https://certichain-ai-three.vercel.app>  
