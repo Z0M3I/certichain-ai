@@ -28,6 +28,8 @@ CertiChain AI convierte un certificado académico en una huella SHA-256, ancla e
 | Agente IA | <https://certichain-ai-three.vercel.app/agent> |
 | Estado del sistema | <https://certichain-ai-three.vercel.app/api/health> |
 | Video de demostración | [certichain-ai-demo.mp4](https://github.com/Z0M3I/certichain-ai/releases/download/v0.1.0/certichain-ai-demo.mp4) |
+| Video de presentación (2:35) | [certichain-demo-3min.mp4](https://github.com/Z0M3I/certichain-ai/releases/download/v0.1.0/certichain-demo-3min.mp4) |
+| Panel para jurados | <https://certichain-ai-three.vercel.app/login> · contraseña `CertiChain-Jury-2026` (solo lectura) |
 | Release v0.1.0 | <https://github.com/Z0M3I/certichain-ai/releases/tag/v0.1.0> |
 
 ### Capturas

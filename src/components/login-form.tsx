@@ -7,7 +7,13 @@ import { ArrowRight, Loader2, LockKeyhole } from "lucide-react";
 import type { AuthState } from "@/lib/auth";
 import { buttonStyles, inputClass } from "@/components/ui";
 
-export function LoginForm({ mode }: { mode: AuthState }) {
+export function LoginForm({
+  mode,
+  demoPassword,
+}: {
+  mode: AuthState;
+  demoPassword?: string | null;
+}) {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -93,6 +99,29 @@ export function LoginForm({ mode }: { mode: AuthState }) {
         {loading ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
         {loading ? "Verificando…" : "Entrar al panel"}
       </button>
+
+      {demoPassword && (
+        <div className="rounded-xl border border-violet-600/20 bg-violet-500/8 px-3.5 py-3">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-violet-700">
+            Acceso para jurados · solo lectura
+          </p>
+          <p className="mt-1 text-[0.72rem] leading-relaxed text-violet-900/70">
+            No permite emitir ni revocar credenciales.
+          </p>
+          <div className="mt-2 flex items-center gap-2">
+            <code className="flex-1 rounded-md bg-white/70 px-2 py-1 font-mono text-[0.72rem] text-ink">
+              {demoPassword}
+            </code>
+            <button
+              type="button"
+              onClick={() => setPassword(demoPassword)}
+              className="rounded-md bg-white px-2.5 py-1 text-[0.7rem] font-semibold text-violet-700 ring-1 ring-violet-600/20 transition hover:bg-violet-50"
+            >
+              Usar
+            </button>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

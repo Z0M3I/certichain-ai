@@ -41,9 +41,20 @@ describe("issuer sessions", () => {
     const auth = await loadAuth();
 
     const now = Date.now();
-    const token = auth.createSessionToken(now);
+    const token = auth.createSessionToken("issuer", now);
     expect(auth.verifySessionToken(token, now + 7 * 60 * 60 * 1000)).toBe(true);
     expect(auth.verifySessionToken(token, now + 9 * 60 * 60 * 1000)).toBe(false);
+  });
+
+  it("issues and reads role-scoped tokens", async () => {
+    vi.stubEnv("ADMIN_PASSWORD", "test-password");
+    vi.stubEnv("DEMO_PASSWORD", "jury-password");
+    vi.stubEnv("AUTH_SECRET", SECRET);
+    const auth = await loadAuth();
+
+    expect(auth.getSessionRoleFromToken(auth.createSessionToken("issuer"))).toBe("issuer");
+    expect(auth.getSessionRoleFromToken(auth.createSessionToken("reviewer"))).toBe("reviewer");
+    expect(auth.verifySessionToken(auth.createSessionToken("reviewer"))).toBe(true);
   });
 
   it("detects a missing password (demo mode)", async () => {

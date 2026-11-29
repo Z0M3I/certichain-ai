@@ -55,7 +55,7 @@ export default async function LoginPage({
               )}
 
               <div className="mt-6">
-                <LoginForm mode={state} />
+                <LoginForm mode={state} demoPassword={process.env.DEMO_PASSWORD ?? null} />
               </div>
 
               <p className="mt-6 border-t border-ink/8 pt-4 text-[0.68rem] leading-relaxed text-ink-soft/70">

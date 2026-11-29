@@ -1,4 +1,4 @@
-import { isIssuerAuthorized } from "@/lib/auth";
+import { isIssuerAuthorized, isReviewerAuthorized } from "@/lib/auth";
 import { getRepository } from "@/lib/repository";
 import { registerCertificate, toPublicCertificate } from "@/lib/certificates";
 import { apiError, handleRouteError, json } from "@/lib/api";
@@ -10,7 +10,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 export async function GET(request: Request) {
-  if (!(await isIssuerAuthorized())) {
+  if (!(await isReviewerAuthorized())) {
     return apiError("No autorizado", 401, "UNAUTHORIZED");
   }
 
